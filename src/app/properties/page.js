@@ -1,11 +1,11 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { IoSearchOutline, IoCloseCircle } from 'react-icons/io5';
 import PropertyCard from '@/components/PropertyCard';
 import api from '@/lib/api';
 
-export default function PropertiesPage() {
+function PropertiesContent() {
   const searchParams = useSearchParams();
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -180,5 +180,13 @@ export default function PropertiesPage() {
         )}
       </div>
     </>
+  );
+}
+
+export default function PropertiesPage() {
+  return (
+    <Suspense fallback={<div className="loading-container"><div className="spinner" /><p>Loading properties...</p></div>}>
+      <PropertiesContent />
+    </Suspense>
   );
 }
